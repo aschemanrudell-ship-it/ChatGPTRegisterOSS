@@ -1,0 +1,18 @@
+# Core runtime. Protocol (HTTP) registration only — no browser required.
+curl_cffi==0.17.1
+requests>=2.31.0
+pyotp>=2.12.4
+psutil>=7.0,<8
+cryptography>=50.0.2
+# Windows ships no IANA timezone database, so ZoneInfo() raises without this.
+tzdata>=2026.6
+
+# Optional: independent ClientHello family (PROTOCOL_HTTP_CLIENT=wreq).
+# wreq>=0.13.0,<0.14
+
+# Optional: browser drivers (--registration-driver browser302|playwright|
+# camoucat|cloak|roxy). Not needed for the default protocol driver.
+# playwright>=1.40.0
+# playwright-stealth>=2.0.3
+# camoucat[geoip]>=0.5.12
+# cloakbrowser>=0.5.3,<0.6

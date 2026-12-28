@@ -1,0 +1,292 @@
+{
+  "chatgpt": {
+    "auth_base_url": "https://auth.openai.com",
+    "chat_base_url": "https://chatgpt.com"
+  },
+  "mailbox_proxy": "",
+  "mailbox_proxy_pool": [],
+  "proxy": {
+    "registration": "",
+    "browser_registration_pool": [],
+    "protocol_registration_pool": [],
+    "health": "",
+    "default": "",
+    "pool": [],
+    "lanes": {
+      "protocol_registration": [],
+      "browser_registration": [],
+      "mailbox": [],
+      "payment_qualification": [],
+      "payment": []
+    },
+    "allow_lane_overlap": [],
+    "asn_allocation": {
+      "enabled": false
+    },
+    "dynamic_generation": {
+      "enabled": false,
+      "base_proxy": "",
+      "country": "",
+      "asns": [],
+      "count": 1,
+      "session_minutes": 60,
+      "max_attempts": 30,
+      "quality_min": 80
+    },
+    "one_account_one_ip": false
+  },
+  "registration": {
+    "driver": "protocol",
+    "skip_registered_mailboxes": true,
+    "preflight_login_page": "browser",
+    "proxy_scheme_fallback": "auto",
+    "deprioritize_base_conflicts": true,
+    "edge_challenge_discrimination": true,
+    "edge_challenge_rotate_exit": false,
+    "existing_login_continue_on_verified_page": true,
+    "prime_about_you_page": false,
+    "sentinel_password_bundle": false,
+    "create_account_disallowed_backoff": false,
+    "obtain_refresh_token": false,
+    "prime_create_account_password": false,
+    "prime_navigation_headers": false,
+    "signup_continue_screen_hint": false,
+    "signin_screen_hint_login_or_signup": false,
+    "signin_prompt_login": false,
+    "signin_locale_ja_jp": false,
+    "signup_email_verification_continue_hint": false,
+    "turb_signin_authorize_context": false,
+    "prime_password_page_fatal": false,
+    "otp_navigation_headers": false,
+    "otp_validate_sentinel": false,
+    "otp_validate_email_otp_validate_flow": false,
+    "otp_external_url_branch": false,
+    "device_identity_seeded_by_email": false,
+    "passwordless_explicit_send_otp": true,
+    "lightweight_chatgpt_prime": false,
+    "protocol_proxy_pool_bridge": false,
+    "reference_lane": false,
+    "browser_headless": true,
+    "browser_data_saver": {
+      "enabled": false,
+      "blocked_proxy_hosts": [
+        "dl.google.com",
+        "gvt1.com"
+      ],
+      "blocked_resource_types": [
+        "image",
+        "media"
+      ],
+      "asset_cache_enabled": true,
+      "asset_cache_max_age_seconds": 86400,
+      "proxy_connect_retries": 3
+    },
+    "browser_timeout_seconds": 90,
+    "browser_worker_limit": 0,
+    "browser_locale": "en-US",
+    "browser_timezone": "America/New_York",
+    "post_registration_dwell_seconds_range": "18,45",
+    "chatgpt_bootstrap": {
+      "enabled": false,
+      "anonymous": true,
+      "authenticated": true
+    },
+    "humanize": {
+      "enabled": false,
+      "factor": 1.0
+    },
+    "humanize_delays": {},
+    "think_time_ms": 0,
+    "reject_cloud_proxy": false,
+    "fingerprint_pool": {
+      "mode": "random",
+      "verify_hint": true,
+      "allowed_countries": []
+    },
+    "tls_fingerprint": {
+      "enabled": true,
+      "rotate_extensions": true,
+      "seed_salt": ""
+    },
+    "drivers": {},
+    "password_random_length": 12,
+    "password_suffix": "!A1",
+    "password_charset": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+    "retry_attempts": 2,
+    "retry_delay_seconds": 1,
+    "retry_policy": {
+      "cross_batch_cooldown_seconds": 1800,
+      "otp_pending_quarantine_threshold": 2
+    },
+    "at_stability_probe_count": 2,
+    "at_stability_probe_delay_seconds": 10,
+    "at_probe_timeout_seconds": 30,
+    "batch_circuit_breaker_enabled": true,
+    "batch_circuit_breaker_threshold": 3,
+    "stage_concurrency": {
+      "auth": 1,
+      "network": 4,
+      "at_probe": 4
+    },
+    "stage_timeouts": {
+      "auth_flow": 60,
+      "user_register": 45,
+      "email_otp_wait": 300,
+      "email_otp_validate": 45,
+      "create_account": 90,
+      "auth_session": 90,
+      "access_token_probe": 60
+    },
+    "pulse": {
+      "enabled": true,
+      "wave_size": 4,
+      "wave_delay_seconds": 5,
+      "ban_threshold": 2,
+      "ban_pause_seconds": 60,
+      "max_waves": 0,
+      "canary_enabled": true
+    },
+    "browser_process_pool": {
+      "enabled": true,
+      "max_concurrent": 4,
+      "max_uses_per_process": 10,
+      "recycle_on_error": true,
+      "max_total_rss_mb": 0
+    }
+  },
+  "email_registration": {
+    "registration_mode": "passwordless",
+    "token_file": "mailbox_tokens.txt",
+    "auth_fingerprint": {
+      "mode": "fixed",
+      "profile": "chrome146",
+      "profiles": [
+        "chrome146"
+      ],
+      "restore_high_entropy_hints": false
+    },
+    "otp_poll_interval": 2,
+    "sentinel_version": "20260810913b",
+    "sentinel_sdk_auto_update": false,
+    "sentinel_sdk_refresh_seconds": 86400,
+    "sentinel_backend": "python",
+    "sentinel_legacy_fallback": true,
+    "sentinel_max_concurrency": 2,
+    "sentinel_prewarm_window": 0,
+    "sentinel_circuit_failures": 3,
+    "sentinel_circuit_cooldown_seconds": 60,
+    "protocol_http_backend": "curl_cffi",
+    "protocol_http_backend_canary_percent": 0,
+    "remail_otp_resend_after_seconds": 20,
+    "otp_resend_providers": [
+      "remail",
+      "icloud_url"
+    ],
+    "cfworker_otp_settle_seconds": 3,
+    "cfworker_timeout_seconds": 30,
+    "cfworker_poll_proxy": true,
+    "cfworker_direct_fallback": false,
+    "email": ""
+  },
+  "timeouts": {
+    "connect": 8,
+    "request": 20,
+    "auth_session": 12,
+    "http_retries": 3,
+    "retry_delay": 2,
+    "token_cache_ttl": 300
+  },
+  "runtime": {
+    "directory": "runtime"
+  },
+  "storage": {
+    "sqlite_path": "runtime/accounts.sqlite3"
+  },
+  "codex_oauth": {
+    "allow_passwordless_takeover": false
+  },
+  "phone_reuse": {
+    "source": "smsbower",
+    "max_reuse_count": 1,
+    "send_cooldown_seconds": 45,
+    "send_retry_attempts": 3,
+    "send_retry_delay_seconds": 45,
+    "state_file": "runtime/phone_reuse_state.json",
+    "proxy": "",
+    "proxy_match_phone_country": false,
+    "proxy_random_sid": false,
+    "smsbower": {
+      "api_key": "",
+      "service": "dr",
+      "country": "38",
+      "country_name": "Ghana",
+      "min_price": "0.054",
+      "target_price": "0.054",
+      "max_price": "0.054",
+      "sms_timeout": 120,
+      "sms_poll_interval": 5,
+      "number_attempts": 3,
+      "send_cooldown_seconds": 45,
+      "send_retry_attempts": 3,
+      "send_retry_delay_seconds": 45
+    },
+    "herosms": {
+      "api_key": "",
+      "endpoint": "https://hero-sms.com/stubs/handler_api.php",
+      "service": "dr",
+      "country": "38",
+      "min_price": "",
+      "max_price": "0.06",
+      "target_price": "0.054",
+      "sms_timeout": 120,
+      "sms_poll_interval": 5,
+      "number_attempts": 3
+    },
+    "grizzly": {
+      "api_key": "",
+      "endpoint": "https://api.grizzlysms.com/stubs/handler_api.php",
+      "service": "dr",
+      "country": "38",
+      "min_price": "",
+      "max_price": "0.06",
+      "target_price": "0.054",
+      "sms_timeout": 120,
+      "sms_poll_interval": 5,
+      "number_attempts": 3
+    },
+    "nexsms": {
+      "api_key": "",
+      "endpoint": "https://api.nexsms.net",
+      "service": "dr",
+      "country": "38",
+      "min_price": "",
+      "max_price": "0.06",
+      "target_price": "0.054",
+      "sms_timeout": 120,
+      "sms_poll_interval": 5,
+      "number_attempts": 3
+    }
+  },
+  "output": {
+    "directory": "sessions",
+    "filename_pattern": "session_{email}_{timestamp}.json"
+  },
+  "account_health": {
+    "use_registration_affinity": true,
+    "batch_timeout_seconds": 900,
+    "account_timeout_seconds": 360,
+    "relogin_cooldown_seconds": 300,
+    "relogin_repeat_cooldown_seconds": 21600,
+    "relogin_dead_end_permanent": true,
+    "post_registration_enabled": true,
+    "post_registration_deep_liveness": true,
+    "proxy_pool": [],
+    "proxies": {
+      "liveness": [],
+      "promotion": [],
+      "browser": []
+    },
+    "workers": 2,
+    "max_pending": 1000
+  }
+}

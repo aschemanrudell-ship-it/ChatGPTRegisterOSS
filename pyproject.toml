@@ -1,0 +1,53 @@
+[project]
+name = "chatgpt-register-oss"
+version = "0.1.0"
+description = "Protocol-level ChatGPT account registration toolkit: email+password signup, TOTP 2FA, residential proxy screening, SQLite account store."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "curl_cffi==0.17.1",
+    "requests>=2.31.0",
+    "pyotp>=2.12.4",
+    "psutil>=7.0,<8",
+    "cryptography>=50.0.2",
+    "tzdata>=2026.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+wreq = ["wreq>=0.13.0,<0.14"]
+browser = [
+    "playwright>=1.40.0",
+    "playwright-stealth>=2.0.3",
+    "camoucat[geoip]>=0.5.12",
+    "cloakbrowser>=0.5.3,<0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+filterwarnings = ["error::DeprecationWarning:sms_tool.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+chatgpt-register = "sms_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sms_tool*"]
+
+[tool.setuptools.package-data]
+sms_tool = ["_data/*.json"]

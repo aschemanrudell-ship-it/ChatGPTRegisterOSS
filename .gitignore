@@ -1,0 +1,35 @@
+# Local environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+
+# Machine-local state (sessions, sqlite stores, probe caches)
+runtime/
+sessions/
+work/
+dist/
+build/
+*.log
+
+# Credentials: config shards live outside the checkout by default. These
+# entries only matter when an operator points GPT_REGISTER_CONFIG_DIR at the
+# repository root, which is never recommended.
+config.json
+proxy.json
+runtime.json
+payment.json
+mailbox_tokens.txt
+.env
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
